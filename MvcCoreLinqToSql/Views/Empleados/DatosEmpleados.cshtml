@@ -1,0 +1,61 @@
+﻿@model ResumenEmpleados
+@{
+    List<string> oficiosList = ViewBag.Oficios as List<string>;
+}
+
+<label>Lambda linq Empleados</label>
+
+<form method="post">
+    <label>Oficio: </label>
+    <select name="oficio" class="form-control">
+        @foreach(string ofi in oficiosList)
+            {
+                <option>@ofi</option>
+            }
+        </select>
+    <button class="btn btn-warning">
+        Buscar Empleados
+    </button>
+</form>
+
+@if(Model != null)
+{
+    <ul class="list-group">
+        <li class="list-group-item">
+            Personas: @Model.Personas
+        </li>
+        <li class="list-group-item">
+            Máximo Salario: @Model.MaximoSalario 
+        </li>
+        <li class="list-group-item">
+            Media Salarial: @Model.MediaSalarial
+        </li>
+    </ul>
+
+    <table class="table table-warning">
+        <thead>
+            <tr>
+                <th>APELLIDO</th>
+                <th>OFICIO</th>
+                <th>SALARIO</th>
+                <th>DEPARTAMENTOS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(Empleado empleado in Model.Empleados)
+            {
+                <tr>
+                    <td>@empleado.Apellido</td>
+                    <td>@empleado.Oficio</td>
+                    <td>@empleado.Salario</td>
+                    <td>@empleado.IdDepartamento</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
+else
+{
+    @ViewBag.Mensaje
+}

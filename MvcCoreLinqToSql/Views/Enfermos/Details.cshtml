@@ -1,0 +1,20 @@
+﻿@model Enfermo
+
+
+<h4 class="text-center">DETALLES DEL ENFERMO SELECCIONADO</h4>
+
+<div class="d-flex w-100 justify-content-center">
+    <div class="card align-content-center" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">@Model.Apellido</h5>
+            <p class="card-text">Nº Inscrpición: @Model.Inscripcion </p>
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Fecha Nacimiento: @Model.FechaNacimineto</li>
+            <li class="list-group-item">Direccion: @Model.Direccion</li>
+            <li class="list-group-item">NSS: @Model.Nss</li>
+            <li class="list-group-item">Sexo: @Model.S</li>
+        </ul>
+    </div>
+</div>
+

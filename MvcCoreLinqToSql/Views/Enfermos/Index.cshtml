@@ -1,0 +1,43 @@
+﻿@model List<Enfermo>
+
+    <h3 class="text-center p-2">ENFEMROS</h3>
+
+@if(Model != null)
+{
+    <table class="align-content-center table table-bordered table-group-divider table-success">
+        <thead>
+            <tr>
+                <th>INSCRIPCION</th>
+                <th>APELLIDO</th>
+                <th>DIRECCION</th>
+                <th>FECHA DE NACIMEINTO</th>
+                <th>SEXO</th>
+                <th>NSS</th>
+                <th>ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(Enfermo enfermo in Model)
+            {
+                <tr>
+                    <td>@enfermo.Inscripcion</td>
+                    <td>@enfermo.Apellido</td>
+                    <td>@enfermo.Direccion</td>
+                    <td>@enfermo.FechaNacimineto.ToString()</td>
+                    <td>@enfermo.S</td>
+                    <td>@enfermo.Nss</td>
+                    <td>
+                        <a class="btn btn-outline-success" 
+                        asp-controller="Enfermos" asp-action="Details" asp-route-id="@enfermo.Inscripcion">
+                        Detalles
+                    </a>
+                        <a class=" btn btn-outline-danger"
+                           asp-controller="Enfermos" asp-action="Eliminar" asp-route-id="@enfermo.Inscripcion">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

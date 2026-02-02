@@ -1,0 +1,39 @@
+﻿@model List<Empleado>
+
+<h3 class="text-center p-2">BUSCADOR DE EMPLEADOS POR OFICIO Y SALARIO</h3>
+
+<form method="post">
+    <label>Oficio: </label>
+    <input type="text" name="oficio" class="form-control"/>
+    <label>Salario: </label>
+    <input type="number" name="salario" class="form-control" />
+    <div class="d-grid p-1">
+        <input type="submit" value="Buscar Empleados" class="btn btn-secondary" />
+    </div>
+</form>
+<h3 style="color: darkred">
+    @ViewBag.Mensaje
+</h3>
+
+@if(Model!= null)
+{
+    <table class="table table-bordered table-group-divider">
+        <thead>
+            <tr>
+                <th>APELLIDO</th>
+                <th>OFICIO</th>
+                <th>SALARIO</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(Empleado empleado in Model)
+            {
+                <tr>
+                    <td>@empleado.Apellido</td>
+                    <td>@empleado.Oficio</td>
+                    <td>@empleado.Salario</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
